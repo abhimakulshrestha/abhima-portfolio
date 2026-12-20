@@ -21,6 +21,7 @@ export const profile = {
     email: "abhimakulshrestha2004@gmail.com",
     linkedin: "https://linkedin.com/in/abhimakulshrestha",
     github: "https://github.com/abhimakulshrestha",
+    resume: "/Abhima_Kulshrestha_Resume.pdf",
   },
 };
 

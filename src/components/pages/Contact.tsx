@@ -35,6 +35,20 @@ export default function Contact({ page }: { page: number }) {
           </li>
         ))}
       </ul>
+
+      <a
+        href={profile.links.resume}
+        download
+        className="mt-auto flex items-center justify-between rounded-[2.5cqw] bg-sun px-[5cqw] py-[3.6cqw] text-ink transition-colors hover:bg-coral"
+      >
+        <span>
+          <span className="display block text-[7cqw] leading-none">Download resume</span>
+          <span className="font-mono text-[2.4cqw] opacity-70">PDF, one page</span>
+        </span>
+        <svg viewBox="0 0 24 24" className="w-[8cqw]" aria-hidden>
+          <path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </a>
     </Sheet>
   );
 }
