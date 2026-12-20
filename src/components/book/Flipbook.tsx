@@ -55,15 +55,6 @@ export default function Flipbook({ faces, sections }: { faces: ReactNode[]; sect
     timer.current = window.setTimeout(() => setAnim(null), TURN_MS + STAGGER_MS * Math.abs(to - pos) + 80);
   };
 
-  // The page's one orchestrated moment: the passport opens shortly after load.
-  useEffect(() => {
-    const t = window.setTimeout(() => {
-      setFace(1);
-      setSeen((prev) => new Set([...prev, 1, 2]));
-    }, 900);
-    return () => window.clearTimeout(t);
-  }, []);
-
   const onKey = useEffectEvent((e: KeyboardEvent) => {
     if (e.key === "ArrowRight") go(pos + 1);
     if (e.key === "ArrowLeft") go(pos - 1);

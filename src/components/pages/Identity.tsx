@@ -18,11 +18,23 @@ export function Hello({ page }: { page: number }) {
           </p>
         </div>
         <svg viewBox="0 0 200 150" className="hello-stamper pointer-events-none absolute bottom-[-4%] left-[-6%] w-[112%]" aria-hidden>
-          <ellipse cx="100" cy="22" rx="24" ry="18" fill="var(--color-coral)" />
-          <rect x="91" y="36" width="18" height="44" rx="5" fill="var(--color-ink)" />
-          <path d="M40 80h120l8 26H32z" fill="var(--color-ink)" />
-          <rect x="26" y="106" width="148" height="20" rx="4" fill="var(--color-ink-soft)" />
-          <rect x="30" y="126" width="140" height="10" rx="2" fill="var(--color-coral)" />
+          {/* Round knob with a highlight */}
+          <circle cx="100" cy="20" r="17" fill="var(--color-coral)" />
+          <circle cx="94" cy="14" r="5" fill="#fff" fillOpacity="0.45" />
+          {/* Turned neck with brass rings */}
+          <path d="M92 35h16l-3 33h-10z" fill="var(--color-cover)" />
+          <rect x="88" y="40" width="24" height="5" rx="2.5" fill="var(--color-sun)" />
+          <rect x="86" y="62" width="28" height="6" rx="3" fill="var(--color-sun)" />
+          {/* Wooden block: top face, front face and grain */}
+          <path d="M44 68h112l12 14H32z" fill="var(--color-cover-deep)" />
+          <rect x="32" y="82" width="136" height="30" rx="4" fill="var(--color-cover)" />
+          <path d="M42 92h40M96 98h60M50 104h30" stroke="#fff" strokeOpacity="0.18" strokeWidth="2" strokeLinecap="round" />
+          <text x="100" y="101" textAnchor="middle" fontSize="11" fontWeight="800" letterSpacing="2" fill="var(--color-sun)">
+            ARRIVED
+          </text>
+          {/* Rubber die, wet with coral ink */}
+          <rect x="36" y="112" width="128" height="8" fill="var(--color-ink)" />
+          <rect x="34" y="120" width="132" height="10" rx="2" fill="var(--color-coral)" />
         </svg>
       </div>
 
