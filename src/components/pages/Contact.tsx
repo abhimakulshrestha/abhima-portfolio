@@ -1,5 +1,4 @@
 import Sheet from "@/components/ui/Sheet";
-import Stamp from "@/components/ui/Stamp";
 import { profile } from "@/data/profile";
 
 const links = [
@@ -36,16 +35,6 @@ export default function Contact({ page }: { page: number }) {
           </li>
         ))}
       </ul>
-
-      <div className="mt-auto flex items-end justify-between">
-        <Stamp ink="coral" rotate={-9} className="text-coral! mix-blend-normal">
-          <span className="display text-[7cqw]">Exit 2026</span>
-        </Stamp>
-        <span className="stamp-in flex size-[20cqw] flex-col items-center justify-center rounded-full bg-gold text-ink shadow-[inset_0_0_0_1.2cqw_rgb(0_0_0/0.12)]" style={{ rotate: "12deg", "--i": 1 } as React.CSSProperties}>
-          <span className="text-[2.2cqw] font-semibold">Ready for</span>
-          <span className="display text-[6.5cqw]">2027</span>
-        </span>
-      </div>
     </Sheet>
   );
 }
