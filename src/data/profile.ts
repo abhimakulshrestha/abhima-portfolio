@@ -277,13 +277,15 @@ export const education = [
 
 export const endorsements = [
   { title: "McKinsey.org Forward Program", detail: "Forward badge, 2026" },
+  { title: "Google Startup School: Prompt to Prototype", detail: "Google with Scaler, 2025" },
   { title: "Smart India Hackathon 2023", detail: "Internal-round finalist among 200+ teams" },
+  { title: "AWS AI/ML Nanodegree", detail: "DeepRacer scholarship with Udacity, 2023" },
   { title: "Microsoft #Include<Her> 4.0", detail: "Microsoft Azure and Reskill, 2023" },
   { title: "SheCodes Scholar 2023", detail: "ML, GenAI and full stack" },
   { title: "Karate, blue belt", detail: "District-level bronze medal" },
 ];
 
-export type Certification = { issuer: string; issued: string; items: string[]; tone: string };
+export type Certification = { issuer: string; issued?: string; items: string[]; tone: string };
 
 export const certifications: Certification[] = [
   {
@@ -298,6 +300,6 @@ export const certifications: Certification[] = [
     items: ["Data Engineering + Machine Learning", "Data Engineering + Generative AI", "Data Engineering + SQL Analytics and BI"],
     tone: "bg-sun",
   },
-  { issuer: "Google for Startups", issued: "Dec 2025", items: ["Prompt to Prototype: building with Gemini and AI Studio"], tone: "bg-sky" },
-  { issuer: "AWS × Udacity", issued: "Oct 2023", items: ["AI & ML Nanodegree, AWS DeepRacer scholarship"], tone: "bg-mint" },
+  { issuer: "Core CS", items: ["Database Management Systems (DBMS)", "Cloud Computing"], tone: "bg-sky" },
+  { issuer: "SheCodes", issued: "2023", items: ["SheCodes Plus", "SheCodes Basics"], tone: "bg-mint" },
 ];

@@ -6,7 +6,7 @@ const total = certifications.reduce((n, c) => n + c.items.length, 0);
 
 // One issuer as a visa-style sticker: coloured band, holographic strip, course list and a code line.
 function Sticker({ cert, rotate, big = false }: { cert: Certification; rotate: number; big?: boolean }) {
-  const code = `CRT<${cert.issuer.toUpperCase().replace(/[^A-Z]/g, "")}<<${cert.issued.replace(" ", "").toUpperCase()}`.padEnd(34, "<").slice(0, 34);
+  const code = `CRT<${cert.issuer.toUpperCase().replace(/[^A-Z]/g, "")}<<${(cert.issued ?? "").replace(" ", "").toUpperCase()}`.padEnd(34, "<").slice(0, 34);
   return (
     <article
       className="relative flex flex-col overflow-hidden rounded-[2cqw] bg-white text-ink shadow-[0_1.5cqw_4cqw_-2cqw_rgb(0_0_0/0.4)]"
@@ -41,7 +41,7 @@ export function CertificationsLead({ page }: { page: number }) {
     <Sheet tone="sky" page={page} label="Clearances">
       <p className="display text-[15cqw] leading-[0.85]">Certified</p>
       <p className="mt-[2cqw] font-serif text-[5.2cqw] leading-tight">
-        Verified courses in AI agents, LLM apps, data engineering and machine learning.
+        Verified courses in AI agents, LLM apps, data engineering and core computer science.
       </p>
       <div className="mt-auto">
         <Sticker cert={lead} rotate={-1.5} big />
@@ -54,14 +54,14 @@ export function CertificationsLead({ page }: { page: number }) {
 export function CertificationsMore({ page }: { page: number }) {
   return (
     <Sheet page={page}>
-      <div className="flex flex-col gap-[5cqw] pt-[2cqw]">
+      <div className="flex flex-col gap-[3.5cqw] pt-[1cqw]">
         {certifications.slice(1).map((c, i) => (
           <Sticker key={c.issuer} cert={c} rotate={[1.2, -0.8, 0.9][i % 3]} />
         ))}
       </div>
       <div className="mt-auto flex items-end justify-between">
         <p>
-          <span className="display block text-[24cqw] leading-[0.8]">{total}</span>
+          <span className="display block text-[20cqw] leading-[0.8]">{total}</span>
           <span className="font-serif text-[4.6cqw]">certificates, 2023 to 2026</span>
         </p>
         <Stamp ink="cover" shape="circle" rotate={-14} className="w-[26cqw]">
