@@ -1,9 +1,13 @@
-// Builds the two 44-char machine-readable lines found at the bottom of a passport data page.
+// Builds 44-char machine-readable lines like those printed on passport and visa pages.
 
-const pad = (s: string, len: number) => s.toUpperCase().replace(/[^A-Z0-9<]/g, "<").padEnd(len, "<").slice(0, len);
+const LEN = 44;
+const clean = (s: string) => s.toUpperCase().replace(/[^A-Z0-9<]/g, "<");
+const pad = (s: string) => clean(s).padEnd(LEN, "<").slice(0, LEN);
 
-export function mrzLines(surname: string, given: string, passportNo: string) {
-  const line1 = pad(`P<IND${surname}<<${given}`, 44);
-  const line2 = pad(`${passportNo}<IND<DEVELOPER<GENAI<ML<RAG`, 44);
-  return [line1, line2] as const;
+export function passportMrz(surname: string, given: string, passportNo: string) {
+  return [pad(`P<IND${surname}<<${given}`), pad(`${passportNo}<IND<DEVELOPER<GENAI<ML<RAG`)] as const;
+}
+
+export function visaMrz(company: string, city: string, from: string) {
+  return [pad(`V<IND${company}<<${city}`), pad(`WORK<<${from}<<MULTIPLE<ENTRY`)] as const;
 }

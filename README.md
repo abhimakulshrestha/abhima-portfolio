@@ -1,13 +1,14 @@
 # Abhima Kulshrestha — Developer Passport
 
-Personal portfolio built as a developer passport: the cover swings open to a data page, experience shows as visas, skills as entry stamps, a route map of the journey, projects as boarding passes, and education and awards as endorsements.
+Personal portfolio as a passport you flip through, lying on a green design canvas under dappled leaf shadows. Every section is a page: name tag and photo data page, work visas, numbers, entry stamps for skills, a flight log, boarding passes for projects, endorsements and a departures page for contact.
+
+Turn pages with the bookmark tabs, the arrow buttons, the keyboard arrow keys, or a swipe on mobile.
 
 ## Stack
 
-- [Next.js 16](https://nextjs.org) (App Router, TypeScript, static export-ready)
-- [Tailwind CSS v4](https://tailwindcss.com) — design tokens live in `src/app/globals.css` (`@theme`)
-- [Motion](https://motion.dev) — stamp and route-drawing reveals
-- [Lenis](https://github.com/darkroomengineering/lenis) — smooth scrolling (off when reduced motion is on)
+- [Next.js 16](https://nextjs.org) (App Router, TypeScript, fully static)
+- [Tailwind CSS v4](https://tailwindcss.com) — theme tokens in `src/app/globals.css`
+- Pure CSS 3D page turns, stamp and route animations — no animation libraries
 
 ## Run
 
@@ -21,19 +22,17 @@ npm run lint
 ## Structure
 
 ```
+public/profile.jpg     passport photo
 src/
-  app/              layout, page, global styles and theme tokens
-  data/profile.ts   ALL content (edit this to update the site)
-  lib/mrz.ts        builds the passport's machine-readable lines
+  app/                 layout, page (page order + section tabs), theme and animations
+  data/profile.ts      ALL content — edit this to update the site
+  lib/mrz.ts           machine-readable lines for passport and visa pages
   components/
-    passport/       hero: Passport, Cover, InnerCover, DataPage
-    sections/       Visas, Stamps, Journey, BoardingPasses, Endorsements, Contact
-    ui/             Nav, Page wrapper, SmoothScroll, ink colors
+    book/Flipbook.tsx  the flip-through passport (client component)
+    canvas/            header and leaf-shadow overlay
+    pages/             one file per kind of passport page
+    ui/                Sheet (page wrapper), Stamp, Mrz, DotEmblem
 ```
-
-## Editing content
-
-Change text, jobs, skills, projects or links in `src/data/profile.ts`. Components read from it; no copy lives in components except section intros.
 
 ## Deploy
 

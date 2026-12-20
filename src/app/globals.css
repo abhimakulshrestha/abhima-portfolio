@@ -1,90 +1,207 @@
 @import "tailwindcss";
 
 @theme {
-  --color-cover: #14233f;
-  --color-cover-deep: #0c1729;
-  --color-foil: #c8a24a;
-  --color-foil-soft: #e3cb8a;
-  --color-paper: #e6eee4;
-  --color-paper-edge: #cfdccc;
-  --color-ink: #1c2330;
-  --color-ink-soft: #4d5868;
-  --color-stamp-red: #b3261e;
-  --color-stamp-blue: #2b4c9b;
-  --color-stamp-green: #2f7d4f;
-  --color-stamp-violet: #6a3d9a;
+  --color-canvas: #4f9b5c;
+  --color-canvas-deep: #2e6a3b;
+  --color-cover: #2a44b6;
+  --color-cover-deep: #1b2d83;
+  --color-paper: #f1f2ec;
+  --color-paper-line: #dcdfd4;
+  --color-ink: #17181c;
+  --color-ink-soft: #5b616b;
+  --color-coral: #f0575c;
+  --color-sun: #f5c443;
+  --color-mint: #8fd8b5;
+  --color-sky: #a9c1ff;
+  --color-night: #17181c;
+  --color-green: #2f7d4f;
+  --color-violet: #6a3d9a;
+  --color-gold: #d8ad4b;
 
+  --font-display: var(--font-archivo), system-ui, sans-serif;
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
   --font-serif: var(--font-instrument), Georgia, serif;
-  --font-sans: var(--font-plex), system-ui, sans-serif;
   --font-mono: var(--font-mrz), ui-monospace, monospace;
 }
 
-html {
-  background: var(--color-cover-deep);
-  color-scheme: light;
-}
-
+html,
 body {
-  font-family: var(--font-sans);
+  background: var(--color-canvas);
   color: var(--color-ink);
+  font-family: var(--font-sans);
 }
 
-/* Security-paper background used on every passport page */
-.paper {
-  background-color: var(--color-paper);
+/* Heavy condensed display type, the voice of every page title */
+.display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 62%;
+  line-height: 0.86;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+}
+
+/* ---------- Canvas: design grid, ruler frame and dappled leaf shadows ---------- */
+.canvas {
+  background-color: var(--color-canvas);
   background-image:
-    repeating-radial-gradient(circle at 0 0, transparent 0 14px, rgb(47 125 79 / 0.06) 14px 15px),
-    repeating-radial-gradient(circle at 100% 100%, transparent 0 14px, rgb(43 76 155 / 0.06) 14px 15px);
+    linear-gradient(rgb(255 255 255 / 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.1) 1px, transparent 1px);
+  background-size: 56px 56px;
+  background-position: center;
+}
+.ruler {
+  border: 1px solid rgb(255 255 255 / 0.28);
+  background-image:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.35) 0 1px, transparent 1px 14px),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.35) 0 1px, transparent 1px 14px);
+  background-size: 100% 6px, 100% 6px;
+  background-position: top, bottom;
+  background-repeat: no-repeat;
+}
+.leaves {
+  animation: sway 16s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes sway {
+  from { transform: translate3d(-2%, -1%, 0) rotate(-1deg) scale(1.12); }
+  to { transform: translate3d(2%, 1.5%, 0) rotate(1.2deg) scale(1.16); }
 }
 
-/* Leather grain on the cover */
+/* ---------- Surfaces ---------- */
 .leather {
   background-color: var(--color-cover);
   background-image:
-    radial-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px),
-    radial-gradient(rgb(0 0 0 / 0.18) 1px, transparent 1px);
-  background-size: 3px 3px, 5px 5px;
-  background-position: 0 0, 1px 2px;
+    radial-gradient(120% 80% at 15% 0%, rgb(255 255 255 / 0.16), transparent 60%),
+    radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1.3px),
+    radial-gradient(rgb(0 0 0 / 0.22) 1px, transparent 1.3px);
+  background-size: 100% 100%, 4px 4px, 3px 3px;
+  background-position: 0 0, 0 0, 1px 2px;
+}
+.paper-sheet {
+  background-color: var(--color-paper);
+  background-image:
+    repeating-radial-gradient(circle at 0 0, transparent 0 18px, rgb(47 125 79 / 0.06) 18px 19px),
+    repeating-radial-gradient(circle at 100% 100%, transparent 0 18px, rgb(42 68 182 / 0.06) 18px 19px);
+}
+.barcode {
+  background-image: repeating-linear-gradient(
+    90deg,
+    currentColor 0 2px,
+    transparent 2px 4px,
+    currentColor 4px 5px,
+    transparent 5px 8px,
+    currentColor 8px 11px,
+    transparent 11px 12px
+  );
+}
+.holo {
+  background: conic-gradient(from 90deg, #d8ad4b, #8fd8b5, #b49ad6, #a9c1ff, #f0575c, #d8ad4b);
 }
 
-.foil {
-  color: var(--color-foil);
-  text-shadow: 0 1px 0 rgb(0 0 0 / 0.35);
+/* ---------- Flipbook ---------- */
+.stage {
+  --page-w: min(44vw, calc((100svh - 190px) * 0.7), 480px);
 }
-
-.perforation {
-  background-image: radial-gradient(circle, var(--color-paper) 5px, transparent 5.5px);
-  background-size: 100% 18px;
+@media (max-width: 899px) {
+  .stage {
+    --page-w: min(90vw, calc((100svh - 230px) * 0.7));
+  }
 }
-
-/* Passport open/close. Wide screens slide the book right so the open spread is centred;
-   narrow screens fade the cover away after it swings open. */
-.book,
-.cover-hinge {
+.book {
+  position: relative;
+  width: calc(var(--page-w) * 2);
+  height: calc(var(--page-w) / 0.7);
+  transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.book[data-closed="true"] {
+  transform: translateX(-25%);
+}
+.leaf {
+  position: absolute;
+  inset: 0 0 0 50%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transform: perspective(2400px) rotateY(0deg);
   transition:
-    transform 1.2s cubic-bezier(0.65, 0, 0.35, 1),
-    opacity 0.3s ease;
+    transform 0.9s cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 0.25s ease;
 }
-.book[data-open="true"] .cover-hinge {
-  transform: rotateY(-180deg);
-  opacity: 0;
+.leaf[data-turned="true"] {
+  transform: perspective(2400px) rotateY(-180deg);
+}
+@media (max-width: 899px) {
+  .book {
+    width: var(--page-w);
+  }
+  .book[data-closed="true"] {
+    transform: none;
+  }
+  .leaf {
+    inset: 0;
+  }
+  /* Single-page view: a turned leaf would hang off the left edge, so it fades out */
+  .leaf[data-turned="true"] {
+    opacity: 0;
+    pointer-events: none;
+    transition-delay: 0s, 0.55s;
+  }
+}
+.face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  container-type: inline-size;
+  border-radius: 0 10px 10px 0;
+  box-shadow: 0 18px 40px -16px rgb(0 0 0 / 0.55);
+}
+.face-back {
+  transform: rotateY(180deg);
+  border-radius: 10px 0 0 10px;
+}
+/* Gutter shading near the spine */
+.face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
   pointer-events: none;
-  transition-delay: 0s, 0.9s;
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.16), transparent 7%);
 }
-@media (min-width: 900px) {
-  .book[data-open="true"] {
-    transform: translateX(50%);
-  }
-  .book[data-open="true"] .cover-hinge {
-    opacity: 1;
-    pointer-events: auto;
-  }
+.face-back::after {
+  background: linear-gradient(270deg, rgb(0 0 0 / 0.16), transparent 7%);
+}
+.face-cover::after {
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.3), transparent 4%);
+}
+
+/* Reveals that play the first time a page comes into view */
+.stamp-in {
+  opacity: 0;
+}
+.face[data-seen="true"] .stamp-in {
+  animation: thud 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+  animation-delay: calc(0.7s + var(--i, 0) * 0.14s);
+}
+@keyframes thud {
+  from { opacity: 0; transform: scale(1.6); }
+  to { opacity: 0.9; transform: scale(1); }
+}
+.draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.face[data-seen="true"] .draw {
+  animation: draw 2.2s 0.6s ease-in-out forwards;
+}
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-foil);
+  outline: 2px solid var(--color-sun);
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -92,7 +209,11 @@ body {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+    transition-delay: 0s !important;
+  }
+  .leaves {
+    animation: none;
   }
 }
