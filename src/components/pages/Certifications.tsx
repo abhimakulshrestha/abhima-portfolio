@@ -41,7 +41,7 @@ export function CertificationsLead({ page }: { page: number }) {
     <Sheet tone="sky" page={page} label="Clearances">
       <p className="display text-[15cqw] leading-[0.85]">Certified</p>
       <p className="mt-[2cqw] font-serif text-[5.2cqw] leading-tight">
-        Verified courses in AI agents, data engineering and process mining.
+        Verified courses in AI agents, LLM apps, data engineering and machine learning.
       </p>
       <div className="mt-auto">
         <Sticker cert={lead} rotate={-1.5} big />
@@ -62,11 +62,11 @@ export function CertificationsMore({ page }: { page: number }) {
       <div className="mt-auto flex items-end justify-between">
         <p>
           <span className="display block text-[24cqw] leading-[0.8]">{total}</span>
-          <span className="font-serif text-[4.6cqw]">certificates in 2026</span>
+          <span className="font-serif text-[4.6cqw]">certificates, 2023 to 2026</span>
         </p>
         <Stamp ink="cover" shape="circle" rotate={-14} className="w-[26cqw]">
           <span className="display text-[4.4cqw]">Cleared</span>
-          <span className="font-mono text-[2.2cqw]">2026</span>
+          <span className="font-mono text-[2.2cqw]">2023–26</span>
         </Stamp>
       </div>
     </Sheet>
