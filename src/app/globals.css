@@ -1,26 +1,98 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-cover: #14233f;
+  --color-cover-deep: #0c1729;
+  --color-foil: #c8a24a;
+  --color-foil-soft: #e3cb8a;
+  --color-paper: #e6eee4;
+  --color-paper-edge: #cfdccc;
+  --color-ink: #1c2330;
+  --color-ink-soft: #4d5868;
+  --color-stamp-red: #b3261e;
+  --color-stamp-blue: #2b4c9b;
+  --color-stamp-green: #2f7d4f;
+  --color-stamp-violet: #6a3d9a;
+
+  --font-serif: var(--font-instrument), Georgia, serif;
+  --font-sans: var(--font-plex), system-ui, sans-serif;
+  --font-mono: var(--font-mrz), ui-monospace, monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--color-cover-deep);
+  color-scheme: light;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+}
+
+/* Security-paper background used on every passport page */
+.paper {
+  background-color: var(--color-paper);
+  background-image:
+    repeating-radial-gradient(circle at 0 0, transparent 0 14px, rgb(47 125 79 / 0.06) 14px 15px),
+    repeating-radial-gradient(circle at 100% 100%, transparent 0 14px, rgb(43 76 155 / 0.06) 14px 15px);
+}
+
+/* Leather grain on the cover */
+.leather {
+  background-color: var(--color-cover);
+  background-image:
+    radial-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px),
+    radial-gradient(rgb(0 0 0 / 0.18) 1px, transparent 1px);
+  background-size: 3px 3px, 5px 5px;
+  background-position: 0 0, 1px 2px;
+}
+
+.foil {
+  color: var(--color-foil);
+  text-shadow: 0 1px 0 rgb(0 0 0 / 0.35);
+}
+
+.perforation {
+  background-image: radial-gradient(circle, var(--color-paper) 5px, transparent 5.5px);
+  background-size: 100% 18px;
+}
+
+/* Passport open/close. Wide screens slide the book right so the open spread is centred;
+   narrow screens fade the cover away after it swings open. */
+.book,
+.cover-hinge {
+  transition:
+    transform 1.2s cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 0.3s ease;
+}
+.book[data-open="true"] .cover-hinge {
+  transform: rotateY(-180deg);
+  opacity: 0;
+  pointer-events: none;
+  transition-delay: 0s, 0.9s;
+}
+@media (min-width: 900px) {
+  .book[data-open="true"] {
+    transform: translateX(50%);
+  }
+  .book[data-open="true"] .cover-hinge {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-foil);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
