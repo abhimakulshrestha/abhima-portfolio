@@ -6,14 +6,16 @@ export function Education({ page }: { page: number }) {
   return (
     <Sheet page={page} label="Endorsements">
       <p className="display text-[13cqw]">Education</p>
-      <div className="mt-[5cqw] flex flex-1 flex-col gap-[5cqw]">
+      <div className="mt-[5cqw] flex flex-1 flex-col gap-[4cqw]">
         {education.map((e, i) => (
-          <article key={e.school} className="relative rounded-[2cqw] border border-ink/15 bg-white/60 p-[5cqw]">
-            <p className="font-mono text-[2.4cqw] text-ink-soft">{e.years}</p>
-            <p className="mt-[1cqw] font-serif text-[6.5cqw] leading-tight">{e.school}</p>
-            <p className="text-[3.1cqw]">{e.detail}</p>
-            <Stamp ink="green" rotate={i ? 7 : -8} index={i} className="mt-[3cqw] inline-flex w-fit">
-              <span className="display text-[5cqw]">{e.score}</span>
+          <article key={e.detail} className="flex flex-1 items-center justify-between gap-[3cqw] rounded-[2cqw] border border-ink/15 bg-white/60 p-[5cqw]">
+            <div className="min-w-0">
+              <p className="font-mono text-[2.4cqw] text-ink-soft">{e.years}</p>
+              <p className="mt-[1cqw] font-serif text-[6cqw] leading-tight">{e.school}</p>
+              <p className="text-[3.1cqw]">{e.detail}</p>
+            </div>
+            <Stamp ink={(["green", "cover", "coral"] as const)[i % 3]} rotate={[-8, 7, -5][i % 3]} index={i} className="shrink-0">
+              <span className="display text-[5.4cqw] whitespace-nowrap">{e.score}</span>
             </Stamp>
           </article>
         ))}

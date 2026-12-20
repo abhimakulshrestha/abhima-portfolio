@@ -8,12 +8,22 @@ import { passportMrz } from "@/lib/mrz";
 export function Hello({ page }: { page: number }) {
   return (
     <Sheet page={page} label="Bearer">
-      <div className="stamp-in mb-[6cqw] w-[62cqw] self-end overflow-hidden rounded-[2.5cqw] bg-coral text-center shadow-[0_1.5cqw_3cqw_-1cqw_rgb(0_0_0/0.35)]" style={{ rotate: "-4deg" }}>
-        <p className="display pt-[3cqw] text-[9cqw] text-white">Hello</p>
-        <p className="pb-[2cqw] text-[2.8cqw] font-semibold text-white">my name is</p>
-        <p className="mx-[2.5cqw] mb-[3cqw] rounded-[1.2cqw] bg-white py-[2.5cqw] font-serif text-[9cqw] leading-none text-cover italic">
-          {profile.givenNames}
-        </p>
+      {/* A rubber stamp drops in, presses the name tag onto the page and lifts away. */}
+      <div className="relative mb-[6cqw] w-[62cqw] self-end" style={{ rotate: "-4deg" }}>
+        <div className="hello-tag overflow-hidden rounded-[2.5cqw] bg-coral text-center shadow-[0_1.5cqw_3cqw_-1cqw_rgb(0_0_0/0.35)]">
+          <p className="display pt-[3cqw] text-[9cqw] text-white">Hello</p>
+          <p className="pb-[2cqw] text-[2.8cqw] font-semibold text-white">my name is</p>
+          <p className="mx-[2.5cqw] mb-[3cqw] rounded-[1.2cqw] bg-white py-[2.5cqw] font-serif text-[9cqw] leading-none text-cover italic">
+            {profile.givenNames}
+          </p>
+        </div>
+        <svg viewBox="0 0 200 150" className="hello-stamper pointer-events-none absolute bottom-[-4%] left-[-6%] w-[112%]" aria-hidden>
+          <ellipse cx="100" cy="22" rx="24" ry="18" fill="var(--color-coral)" />
+          <rect x="91" y="36" width="18" height="44" rx="5" fill="var(--color-ink)" />
+          <path d="M40 80h120l8 26H32z" fill="var(--color-ink)" />
+          <rect x="26" y="106" width="148" height="20" rx="4" fill="var(--color-ink-soft)" />
+          <rect x="30" y="126" width="140" height="10" rx="2" fill="var(--color-coral)" />
+        </svg>
       </div>
 
       <div className="space-y-[2.6cqw] text-[3.35cqw] leading-[1.5]">

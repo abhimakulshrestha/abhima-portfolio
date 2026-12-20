@@ -32,6 +32,8 @@ export type Visa = {
   from: string;
   to: string;
   ink: Ink;
+  // Ink of the entry stamp, when the visa colour would hide it.
+  stampInk?: Ink;
   points: string[];
 };
 
@@ -58,6 +60,7 @@ export const visas: Visa[] = [
     from: "Jan 2026",
     to: "Jun 2026",
     ink: "coral",
+    stampInk: "cover",
     points: [
       "Architected a 14-stage Gemini video-intelligence pipeline (FastAPI, Celery, Redis, PostgreSQL) processing 50+ matches a week at 88% event accuracy.",
       "Cut failure reruns by 60% and runtime by 35%; automated FFmpeg highlights removed 70% of manual editing.",
@@ -92,13 +95,13 @@ export const visas: Visa[] = [
 ];
 
 export const numbers = {
-  hero: { value: "1,000+", label: "people consulted an AI doctor on MediVox" },
-  second: { value: "88%", label: "accuracy spotting cricket and pickleball highlights" },
+  hero: { value: "50+", label: "match videos a week through my Gemini video pipeline" },
+  second: { value: "88%", label: "event classification accuracy across cricket and pickleball" },
   list: [
-    { value: "30%", label: "faster KPI conversion", tag: "GenAI agent", tone: "bg-coral" },
-    { value: "60%", label: "fewer pipeline reruns", tag: "Video ML", tone: "bg-sun" },
-    { value: "80%", label: "less documentation time", tag: "MediVox", tone: "bg-mint" },
-    { value: "35K+", label: "Olympic athletes analysed", tag: "Analytics", tone: "bg-sky" },
+    { value: "30%", label: "faster dashboard migration", tag: "Agentic AI", tone: "bg-coral" },
+    { value: "70%", label: "less manual video editing", tag: "Video ML", tone: "bg-sun" },
+    { value: "200+", label: "Deaf learners served", tag: "SignSetu", tone: "bg-mint" },
+    { value: "1,000+", label: "AI doctor consultations", tag: "MediVox", tone: "bg-sky" },
   ],
 };
 
@@ -167,12 +170,11 @@ export type Project = {
   metric: { value: string; label: string };
   repo: string;
   live?: string;
-  featured?: boolean;
 };
 
 const gh = (repo: string) => `https://github.com/abhimakulshrestha/${repo}`;
 
-// Newest first. Featured projects get a full boarding pass; the rest get a ticket.
+// Newest first. The order here is the order of the passes and tickets in the book.
 export const projects: Project[] = [
   {
     name: "SOSH'SS",
@@ -184,7 +186,6 @@ export const projects: Project[] = [
     metric: { value: "4", label: "roles in one workspace" },
     repo: gh("Sosh-ss"),
     live: "https://sosh-ss.vercel.app",
-    featured: true,
   },
   {
     name: "AI Weather Update",
@@ -207,7 +208,6 @@ export const projects: Project[] = [
     metric: { value: "30", label: "currencies" },
     repo: gh("AI_Cureency_Convertor"),
     live: "https://ai-currency-converter-five.vercel.app",
-    featured: true,
   },
   {
     name: "YouTube AI Analyzer",
@@ -218,39 +218,6 @@ export const projects: Project[] = [
     blurb: "A Chrome side panel that turns any video into transcript analysis, goal-based watch plans, visual insights from frames, claim checks and study sets.",
     metric: { value: "9", label: "AI tools in one side panel" },
     repo: gh("AI_Youtuble_Video_Analyser"),
-    featured: true,
-  },
-  {
-    name: "AI Customer Support Bot",
-    code: "CSB 025",
-    date: "Oct 2025",
-    kind: "API",
-    stack: ["Flask", "OpenAI API", "SQLite"],
-    blurb: "Support bot that blends GPT answers with FAQ matching, escalates low-confidence replies and logs analytics.",
-    metric: { value: "24/7", label: "support" },
-    repo: gh("AI_CUSTOMER_SUPPORT_BOT"),
-  },
-  {
-    name: "Vaulto Cloud",
-    code: "VLT 025",
-    date: "Oct 2025",
-    kind: "Web app",
-    stack: ["Express", "Firebase", "MongoDB"],
-    blurb: "Cloud file storage with JWT sign-in, drag-and-drop uploads to Firebase and a personal dashboard.",
-    metric: { value: "JWT", label: "secured" },
-    repo: gh("Vaulto-cloud"),
-    live: "https://vaulto-cloud.vercel.app",
-  },
-  {
-    name: "RLS Guard Dog",
-    code: "RLS 025",
-    date: "Sep 2025",
-    kind: "Web app",
-    stack: ["Next.js", "Supabase", "MongoDB"],
-    blurb: "Classroom progress tracker where Supabase row-level security decides what students, teachers and heads can see.",
-    metric: { value: "3", label: "roles" },
-    repo: gh("rls-guard-dog"),
-    live: "https://rls-guard-dog-omega.vercel.app",
   },
   {
     name: "MediVox",
@@ -262,7 +229,6 @@ export const projects: Project[] = [
     metric: { value: "80%", label: "less documentation time" },
     repo: gh("medivox-ai-medical-assistant"),
     live: "https://medivox-ai-medical-assistant-55iw.vercel.app",
-    featured: true,
   },
   {
     name: "Olympic Analysis",
@@ -290,16 +256,22 @@ export const projects: Project[] = [
 
 export const education = [
   {
-    school: "VIT Bhopal",
+    school: "VIT Bhopal University",
     detail: "B.Tech, Computer Science and Engineering",
     score: "CGPA 8.52",
     years: "2022 – 2026",
   },
   {
     school: "Bansal Public School, Jaipur",
-    detail: "CBSE Class XII and X",
-    score: "89.8% / 93%",
-    years: "2019 – 2022",
+    detail: "CBSE Class XII",
+    score: "89.8%",
+    years: "2022",
+  },
+  {
+    school: "Bansal Public School, Jaipur",
+    detail: "CBSE Class X",
+    score: "93%",
+    years: "2020",
   },
 ];
 
@@ -313,9 +285,21 @@ export const endorsements = [
   { title: "Karate, blue belt", detail: "District-level bronze medal" },
 ];
 
-export const certifications = [
-  { issuer: "Anthropic", items: ["Claude Code in Action", "Building with the Claude API", "Introduction to Model Context Protocol", "Introduction to Agent Skills", "Claude 101"], year: "2026", tone: "bg-coral" },
-  { issuer: "Databricks", items: ["Data Engineering + Machine Learning", "Data Engineering + Generative AI", "Data Engineering + SQL Analytics and BI"], year: "2026", tone: "bg-sun" },
-  { issuer: "ARIS", items: ["Process Mining SaaS Essentials"], year: "2026", tone: "bg-mint" },
-  { issuer: "Sheryians Coding School", items: ["Java & DSA Domination"], year: "2026", tone: "bg-sky" },
+export type Certification = { issuer: string; issued: string; items: string[]; tone: string };
+
+export const certifications: Certification[] = [
+  {
+    issuer: "Anthropic",
+    issued: "Jul 2026",
+    items: ["Claude Code in Action", "Building with the Claude API", "Introduction to Model Context Protocol", "Introduction to Agent Skills", "Claude 101"],
+    tone: "bg-coral",
+  },
+  {
+    issuer: "Databricks",
+    issued: "Jun 2026",
+    items: ["Data Engineering + Machine Learning", "Data Engineering + Generative AI", "Data Engineering + SQL Analytics and BI"],
+    tone: "bg-sun",
+  },
+  { issuer: "ARIS", issued: "Jul 2026", items: ["Process Mining SaaS Essentials"], tone: "bg-mint" },
+  { issuer: "Sheryians Coding School", issued: "Feb 2026", items: ["Java & DSA Domination"], tone: "bg-sky" },
 ];

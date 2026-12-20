@@ -1,8 +1,8 @@
 import Flipbook, { type Section } from "@/components/book/Flipbook";
 import Header from "@/components/canvas/Header";
 import LeafShadows from "@/components/canvas/LeafShadows";
-import BoardingPass from "@/components/pages/BoardingPass";
-import Certifications from "@/components/pages/Certifications";
+import PassPage from "@/components/pages/BoardingPass";
+import { CertificationsLead, CertificationsMore } from "@/components/pages/Certifications";
 import Contact from "@/components/pages/Contact";
 import { BackCover, FrontCover } from "@/components/pages/Covers";
 import { Awards, Education } from "@/components/pages/Endorsements";
@@ -16,8 +16,7 @@ import { VisaPage, VisaPair, VisasIntro } from "@/components/pages/Visas";
 import { projects, stamps, visas } from "@/data/profile";
 
 // Page sides in reading order. Odd indexes are left pages, even are right pages on wide screens.
-const featured = projects.filter((p) => p.featured);
-const others = projects.filter((p) => !p.featured);
+const pick = (...names: string[]) => names.map((n) => projects.find((p) => p.name === n)!);
 
 const faces = [
   <FrontCover key="cover" />,
@@ -33,16 +32,14 @@ const faces = [
   <Skills key="s2" groups={stamps.slice(3)} page={10} />,
   <Journey key="journey" page={11} />,
   <Departures key="departures" page={12} />,
-  <BoardingPass key="p1" project={featured[0]} tone="mint" page={13} />,
-  <BoardingPass key="p2" project={featured[1]} tone="sun" page={14} />,
-  <BoardingPass key="p3" project={featured[2]} tone="sky" page={15} />,
-  <BoardingPass key="p4" project={featured[3]} tone="coral" page={16} />,
-  <Tickets key="t1" projects={others.slice(0, 3)} page={17} />,
-  <Tickets key="t2" projects={others.slice(3, 6)} page={18} tone="mint" />,
-  <Certifications key="certs" page={19} />,
-  <Education key="edu" page={20} />,
-  <Awards key="awards" page={21} />,
-  <Contact key="contact" page={22} />,
+  <PassPage key="p1" projects={pick("SOSH'SS", "AI Currency Converter")} tone="mint" page={13} />,
+  <PassPage key="p2" projects={pick("YouTube AI Analyzer", "MediVox")} tone="sun" page={14} />,
+  <Tickets key="t1" projects={pick("AI Weather Update", "Olympic Analysis", "AI Image Enhancer")} page={15} />,
+  <Education key="edu" page={16} />,
+  <CertificationsLead key="certs1" page={17} />,
+  <CertificationsMore key="certs2" page={18} />,
+  <Awards key="awards" page={19} />,
+  <Contact key="contact" page={20} />,
   <BackCover key="back" />,
 ];
 
@@ -53,9 +50,9 @@ const sections: Section[] = [
   { label: "Skills", face: 9, color: "#c9b6ea" },
   { label: "Journey", face: 11, color: "#ffffff" },
   { label: "Projects", face: 12, color: "#8fd8b5" },
-  { label: "Certifications", face: 19, color: "#ffd6a5" },
-  { label: "Education", face: 20, color: "#a9c1ff" },
-  { label: "Contact", face: 22, color: "#d8ad4b" },
+  { label: "Education", face: 16, color: "#a9c1ff" },
+  { label: "Certifications", face: 17, color: "#ffd6a5" },
+  { label: "Contact", face: 20, color: "#d8ad4b" },
 ];
 
 export default function Home() {

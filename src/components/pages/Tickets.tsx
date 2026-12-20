@@ -30,7 +30,7 @@ export default function Tickets({ projects, page, tone = "paper" }: { projects: 
               </div>
               <div className="mt-[1.8cqw] flex items-center justify-between gap-[2cqw]">
                 <span className="truncate text-[2.4cqw] text-ink-soft">{p.stack.join(" / ")}</span>
-                <ProjectLinks project={p} size="sm" />
+                <ProjectLinks project={p} />
               </div>
             </div>
           </li>

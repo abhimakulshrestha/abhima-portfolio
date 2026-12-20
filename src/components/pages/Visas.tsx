@@ -46,7 +46,7 @@ export function VisaPage({ visa, page, no }: { visa: Visa; page: number; no: num
         {visa.promotedFrom && <p className="text-[2.7cqw] opacity-80">{visa.promotedFrom}</p>}
       </div>
 
-      <Stamp ink={visa.ink} rotate={-12} className="absolute top-[30cqw] right-[8cqw] bg-paper/0">
+      <Stamp ink={visa.stampInk ?? visa.ink} rotate={-12} className="absolute top-[30cqw] right-[8cqw] bg-paper/0">
         <span className="display text-[5cqw]">{visa.city}</span>
         <span className="font-mono text-[2.4cqw]">{visa.from}</span>
       </Stamp>
@@ -98,8 +98,9 @@ export function VisaPair({ pair, page }: { pair: Visa[]; page: number }) {
                 <li key={p}>{p}</li>
               ))}
             </ul>
-            <Stamp ink={v.ink} shape="oval" rotate={i ? 8 : -9} index={i} className="absolute top-[3cqw] right-[4cqw]">
-              <span className="display text-[4cqw]">{v.city}</span>
+            <Stamp ink={v.stampInk ?? v.ink} rotate={i ? 9 : -10} index={i} className="absolute top-[4cqw] right-[5cqw]">
+              <span className="display text-[4.6cqw]">{v.city}</span>
+              <span className="font-mono text-[2.2cqw]">{v.from}</span>
             </Stamp>
           </article>
         ))}
