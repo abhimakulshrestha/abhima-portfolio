@@ -100,7 +100,8 @@ body {
 
 /* ---------- Flipbook ---------- */
 .stage {
-  --page-w: min(44vw, calc((100svh - 190px) * 0.7), 480px);
+  /* Leave room on the right for the bookmark tabs. */
+  --page-w: min(44vw, calc((100vw - 250px) / 2), calc((100svh - 190px) * 0.7), 480px);
 }
 @media (max-width: 899px) {
   .stage {
@@ -153,6 +154,9 @@ body {
   backface-visibility: hidden;
   container-type: inline-size;
   border-radius: 0 10px 10px 0;
+}
+/* Only pages on view cast a shadow; stacked hidden pages would pile their shadows into a dark halo. */
+.face[data-active="true"] {
   box-shadow: 0 18px 40px -16px rgb(0 0 0 / 0.55);
 }
 .face-back {

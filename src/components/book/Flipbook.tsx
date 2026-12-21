@@ -2,7 +2,20 @@
 
 import { useEffect, useEffectEvent, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 
-export type Section = { label: string; face: number; color: string };
+// Section tabs use theme colours so each tab matches the pages it opens.
+const toneClass = {
+  paper: "bg-paper text-ink",
+  coral: "bg-coral text-ink",
+  sun: "bg-sun text-ink",
+  violet: "bg-violet text-white",
+  cover: "bg-cover text-white",
+  mint: "bg-mint text-ink",
+  green: "bg-green text-white",
+  sky: "bg-sky text-ink",
+  night: "bg-night text-paper",
+} as const;
+
+export type Section = { label: string; face: number; tone: keyof typeof toneClass };
 
 const WIDE = "(min-width: 900px)";
 const TURN_MS = 900;
@@ -124,8 +137,7 @@ export default function Flipbook({ faces, sections }: { faces: ReactNode[]; sect
                 type="button"
                 onClick={() => go(wide ? Math.ceil(s.face / 2) : s.face)}
                 aria-current={active ? "page" : undefined}
-                className={`rounded-r-md py-1.5 pr-3 pl-6 text-left text-xs font-semibold whitespace-nowrap text-ink shadow-[2px_3px_8px_rgb(0_0_0/0.25)] transition-transform hover:translate-x-1.5 ${active ? "translate-x-2" : ""}`}
-                style={{ background: s.color }}
+                className={`rounded-r-md py-1.5 pr-3 pl-6 text-left text-xs font-semibold whitespace-nowrap shadow-[2px_3px_8px_rgb(0_0_0/0.25)] transition-transform hover:translate-x-1.5 ${toneClass[s.tone]} ${active ? "translate-x-2" : ""}`}
               >
                 {s.label}
               </button>
@@ -150,15 +162,14 @@ export default function Flipbook({ faces, sections }: { faces: ReactNode[]; sect
       </div>
 
       {/* Section chips (narrow screens) */}
-      <nav aria-label="Passport sections" className="relative z-10 flex max-w-[94vw] gap-2 overflow-x-auto pb-1 [scrollbar-width:none] min-[900px]:hidden">
+      <nav aria-label="Passport sections" className="relative z-10 flex max-w-[94vw] gap-2 overflow-x-auto px-1 py-1 [scrollbar-width:none] sm:flex-wrap sm:justify-center sm:overflow-visible min-[900px]:hidden">
         {sections.map((s) => (
           <button
             key={s.label}
             type="button"
             onClick={() => go(s.face)}
             aria-current={s === current && pos > 0 ? "page" : undefined}
-            className="shrink-0 rounded-full px-3 py-1 text-xs font-semibold text-ink aria-[current=page]:ring-2 aria-[current=page]:ring-white"
-            style={{ background: s.color }}
+            className={`min-h-9 shrink-0 rounded-full px-4 text-sm font-semibold aria-[current=page]:ring-2 aria-[current=page]:ring-white aria-[current=page]:ring-offset-2 aria-[current=page]:ring-offset-canvas ${toneClass[s.tone]}`}
           >
             {s.label}
           </button>

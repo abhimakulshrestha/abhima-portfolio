@@ -44,15 +44,15 @@ const faces = [
 ];
 
 const sections: Section[] = [
-  { label: "Profile", face: 1, color: "#f1f2ec" },
-  { label: "Experience", face: 3, color: "#f0575c" },
-  { label: "Numbers", face: 7, color: "#f5c443" },
-  { label: "Skills", face: 9, color: "#c9b6ea" },
-  { label: "Journey", face: 11, color: "#ffffff" },
-  { label: "Projects", face: 12, color: "#8fd8b5" },
-  { label: "Education", face: 16, color: "#a9c1ff" },
-  { label: "Certifications", face: 17, color: "#ffd6a5" },
-  { label: "Contact", face: 20, color: "#d8ad4b" },
+  { label: "Profile", face: 1, tone: "paper" },
+  { label: "Experience", face: 3, tone: "coral" },
+  { label: "Numbers", face: 7, tone: "sun" },
+  { label: "Skills", face: 9, tone: "violet" },
+  { label: "Journey", face: 11, tone: "cover" },
+  { label: "Projects", face: 12, tone: "mint" },
+  { label: "Education", face: 16, tone: "green" },
+  { label: "Certifications", face: 17, tone: "sky" },
+  { label: "Contact", face: 20, tone: "night" },
 ];
 
 export default function Home() {
